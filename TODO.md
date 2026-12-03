@@ -33,7 +33,7 @@ Reference: [Microsoft code-signing options](https://learn.microsoft.com/en-us/wi
 
 The native bridge has been published under the existing npm package as
 `develop`, and migration from 1.0.8 has been exercised. GitHub releases use the
-original repository. npm `latest` remains on JavaScript 1.0.8. The checks below
+original repository. The checks below
 track remaining coverage and ongoing compatibility, not a prerequisite for the
 already completed develop publication.
 

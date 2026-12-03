@@ -29,9 +29,8 @@ RVM is a native Windows application written in Crystal. **No compiler or separat
 > setup and ZIP from [GitHub Releases](https://github.com/magynhard/rvm-windows/releases)
 > and can already be used.
 >
-> The native npm bridge is currently available as an opt-in prerelease via
-> `npm install -g rvm-windows@develop`. The npm `latest` tag still points to the
-> legacy JavaScript version 1.0.8.
+> Starting with 1.1.6, the default npm installation also uses the native
+> application. The `develop` npm tag remains available for opt-in prereleases.
 >
 > The migration and release process are still being refined. Existing Ruby
 > installations, configuration and sessions are intended to remain compatible.
@@ -249,23 +248,20 @@ All published versions are available on the [Releases page](https://github.com/m
 
 ### Install with npm
 
-As an official alternative to setup, install the native npm bridge with Node.js
-and npm. The native package is currently available only as an opt-in develop
-prerelease:
+As an official alternative to setup, install or upgrade to the stable native
+version with Node.js and npm:
 
 ```powershell
-npm install -g rvm-windows@develop
+npm install -g rvm-windows
 ```
 
-The npm `latest` tag currently points to the legacy JavaScript version 1.0.8,
-so an installation without `@develop` does **not** install the native version.
 The bridge runs its bundled native setup; it is not a second RVM implementation.
 Open a new CMD or PowerShell terminal and run `rvm version` after installation.
 Node.js and npm are needed for this installation and future npm bridge updates,
 but not to run the native application through its own launchers. A newer native
 installation is not downgraded by an older bridge.
 
-To update the npm develop channel, repeat the explicit `@develop` installation.
+Use `npm install -g rvm-windows@develop` to opt into npm prereleases.
 Alternatively, `rvm get` updates the native application to the latest stable
 GitHub release; it does not update the npm package or install develop prereleases.
 

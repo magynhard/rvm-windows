@@ -274,12 +274,12 @@ For each npm release:
 4. Verify the registry version, integrity and dist-tags, then test installation
    from the public registry. Neither packaging nor tag CI publishes to npm.
 
-Currently npm publication is restricted to `develop`: use a new prerelease version
-for every publication, and verify that `latest` remains on JavaScript 1.0.8 before
-and after publishing. `publishConfig.tag` is `develop` as a safeguard. GitHub
-prereleases must be marked as such; stable GitHub releases are published separately.
-Existing published npm versions cannot be overwritten. Any future move of npm
-`latest` to native RVM requires a separate maintainer decision and release plan.
+Use a new prerelease version and `--tag develop` for previews. For a stable native
+release (starting with 1.1.6), publish the tested stable tarball with explicit
+`--tag latest`. `publishConfig.tag` remains `develop` as a safeguard. Verify that
+only the intended tag changed. GitHub prereleases must be marked as such; stable
+GitHub releases are published separately. Existing published npm versions cannot
+be overwritten.
 Code signing remains a follow-up; a signature does not guarantee Defender or
 SmartScreen acceptance.
 

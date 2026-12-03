@@ -1,3 +1,6 @@
+# 1.1.6 - 2026-12-03
+- Make native Crystal RVM the default npm installation on the `latest` channel. Keep `develop` available for opt-in prereleases.
+
 # 1.1.5 - 2026-12-03
 - Show the current version first in `rvm get` and shorten progress and success messages while still waiting for setup to finish.
 - Document the migration to Crystal and npm as an alternative installation route.
