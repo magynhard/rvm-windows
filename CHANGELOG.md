@@ -1,3 +1,10 @@
+# 1.1.5 - 2026-12-03
+- Show the current version first in `rvm get` and shorten progress and success messages while still waiting for setup to finish.
+- Document the migration to Crystal and npm as an alternative installation route.
+
+# 1.1.5-develop.1 - 2026-12-03
+- Preview the shorter `rvm get` output and updated installation documentation through npm's `develop` channel.
+
 # 1.1.4 - 2026-11-05
 - Wait synchronously in CMD, PowerShell and npm launchers for the silent `rvm get` setup to complete; report setup success or failure before returning to the prompt.
 
