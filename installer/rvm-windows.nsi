@@ -46,7 +46,7 @@ SetCompressor /SOLID lzma
 
 Function .onInit
   ${IfNot} ${RunningX64}
-    MessageBox MB_ICONSTOP "rvm-windows requires 64-bit Windows."
+    MessageBox MB_ICONSTOP "rvm-windows requires 64-bit Windows." /SD IDOK
     Abort
   ${EndIf}
 FunctionEnd
@@ -175,7 +175,9 @@ Section "rvm-windows" Main
   ${EndIf}
   # Read the UTF-8 JSON in PowerShell instead of round-tripping a Unicode path
   # through the NSIS process-output code page.
-  ExecWait 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\src\tools\path\package_path.ps1" -InstallRoot "$INSTDIR"' $0
+  nsExec::ExecToStack 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\src\tools\path\package_path.ps1" -InstallRoot "$INSTDIR"'
+  Pop $0
+  Pop $1
   ${If} $0 != 0
     Goto deployment_failed
   ${EndIf}
@@ -184,6 +186,8 @@ Section "rvm-windows" Main
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "DisplayName" "rvm-windows (Ruby Version Manager 4 Windows)"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "Publisher" "${PUBLISHER}"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "URLInfoAbout" "https://github.com/magynhard/rvm-windows"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "DisplayIcon" '$\"$INSTDIR\uninstall.exe$\",0'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "UninstallString" '$\"$INSTDIR\uninstall.exe$\"'
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\rvm-windows.cr" "QuietUninstallString" '$\"$INSTDIR\uninstall.exe$\" /S'
@@ -279,8 +283,12 @@ SectionEnd
 Section "Uninstall"
   SetRegView 64
   System::Call 'kernel32::SetEnvironmentVariable(t "RVM_ROOT", t "$INSTDIR")'
-  ExecWait '"$INSTDIR\bin\rvm.exe" --internal-uninstall'
-  ExecWait 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\src\tools\path\package_path.ps1" -InstallRoot "$INSTDIR" -Remove'
+  nsExec::ExecToStack '"$INSTDIR\bin\rvm.exe" --internal-uninstall'
+  Pop $0
+  Pop $1
+  nsExec::ExecToStack 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\src\tools\path\package_path.ps1" -InstallRoot "$INSTDIR" -Remove'
+  Pop $0
+  Pop $1
   # Only package-owned files. Never delete ~/.rvm*, Ruby installations or caches.
   Delete "$INSTDIR\bin\rvm.exe"
   Delete "$INSTDIR\rvm.cmd"

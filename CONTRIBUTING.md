@@ -219,6 +219,26 @@ ZIP, setup and npm tarball artifacts and creates a **draft** GitHub Release for
 version tags containing only ZIP and setup. The `.tgz` remains a CI artifact,
 not a GitHub Release asset. Publication remains a maintainer action.
 
+### WinGet distribution
+
+The WinGet package identifier is `magynhard.rvm-windows`.
+
+Draft releases remain in `.github/workflows/windows.yml`. When a non-prerelease
+GitHub Release is published, `.github/workflows/winget.yml` runs
+`vedantmgoyal9/winget-releaser@v2` to open an update pull request in
+`microsoft/winget-pkgs` matching the `*-setup.exe` release asset.
+
+Automation requires:
+
+1. A fork of `microsoft/winget-pkgs` under `magynhard`.
+2. A classic GitHub PAT with `public_repo` scope stored as repository secret
+   `WINGET_TOKEN`.
+3. The initial manifest for `magynhard.rvm-windows` already merged in
+   `microsoft/winget-pkgs`.
+
+The workflow can also be triggered manually via `workflow_dispatch` with an
+existing stable `release-tag` input (for example `v1.1.6`).
+
 ### npm distribution and legacy migration
 
 `npm/` is a minimal installer bridge with no application dependencies. Its version
@@ -285,17 +305,20 @@ SmartScreen acceptance.
 
 ### Windows publisher identity and signing
 
-Setup includes publisher/version metadata, but metadata does not authenticate
-the publisher. Public releases need Authenticode signatures from a trusted
-code-signing provider. Sign `bin/rvm.exe` before packaging, sign the uninstaller
-during NSIS compilation (`!uninstfinalize`), then sign the final setup; include
-SHA-256 digests and an RFC 3161 timestamp, and verify signatures before upload.
-Keep the signing identity consistent across releases and signing credentials
-outside the repository. A trusted signature identifies the publisher but does
-not guarantee immediate SmartScreen reputation or eliminate every warning.
+SignPath Foundation declined the application, so public Windows code signing is
+currently deferred. Releases remain unsigned until a commercial certificate or
+Azure Artifact Signing is revisited.
 
-Options include [SignPath Foundation](https://signpath.org/) for qualifying
-open-source projects, a commercial code-signing certificate, or
+Setup includes publisher/version metadata, but metadata does not authenticate
+the publisher. If public code signing is revisited later, sign `bin/rvm.exe`
+before packaging, sign the uninstaller during NSIS compilation
+(`!uninstfinalize`), then sign the final setup; include SHA-256 digests and an
+RFC 3161 timestamp, and verify signatures before upload. Keep the signing
+identity consistent across releases and signing credentials outside the
+repository. A trusted signature identifies the publisher but does not guarantee
+immediate SmartScreen reputation or eliminate every warning.
+
+Remaining options include a commercial code-signing certificate or
 [Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/)
 where identity/region eligibility permits. Self-signed certificates are suitable
 only for testing or environments with explicitly managed certificate trust.

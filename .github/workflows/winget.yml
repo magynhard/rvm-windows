@@ -1,0 +1,27 @@
+name: Publish to WinGet
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: 'Existing stable GitHub release tag (e.g. v1.1.6)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish WinGet manifest PR
+        uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: magynhard.rvm-windows
+          installers-regex: '-setup\.exe$'
+          release-tag: ${{ inputs.release-tag || github.event.release.tag_name }}
+          token: ${{ secrets.WINGET_TOKEN }}

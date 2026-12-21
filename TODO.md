@@ -2,13 +2,19 @@
 
 ## Windows code signing and publisher verification
 
-- [ ] Choose a trusted code-signing provider and publisher identity:
-  - [SignPath Foundation](https://signpath.org/) for qualifying open-source projects.
+> [!NOTE]
+> Currently on hold: the SignPath Foundation application was declined, so
+> public Windows code signing is deferred for now. The checklist below is kept
+> for reference if a commercial certificate or Azure Artifact Signing is
+> revisited later.
+
+- [ ] (On hold) Choose a trusted code-signing provider and publisher identity:
+  - ~~[SignPath Foundation](https://signpath.org/)~~ (declined).
   - A commercial code-signing certificate with a verified publisher identity.
   - [Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/),
     subject to identity and regional eligibility.
-- [ ] Complete the provider's verification and approval process.
-- [ ] Integrate Authenticode signing into the release pipeline:
+- [ ] (On hold) Complete the provider's verification and approval process.
+- [ ] (On hold) Integrate Authenticode signing into the release pipeline:
   - Sign `bin/rvm.exe` before creating the ZIP and setup.
   - Sign the uninstaller during NSIS compilation using `!uninstfinalize`.
   - Sign the final setup executable.
@@ -17,9 +23,9 @@
     the same build. Different stable and develop builds need separate checks.
   - Use SHA-256 and an RFC 3161 timestamp.
   - Keep credentials outside the repository and use a consistent signing identity.
-- [ ] Verify signatures and publisher names before uploading release assets or
+- [ ] (On hold) Verify signatures and publisher names before uploading release assets or
   publishing the npm tarball.
-- [ ] Test downloaded releases and npm installation on a clean Windows system,
+- [ ] (On hold) Test downloaded releases and npm installation on a clean Windows system,
   including SmartScreen and Defender behavior.
 
 Publisher/version metadata is already included in setup, but does not replace a
@@ -49,3 +55,13 @@ already completed develop publication.
   preserving history and existing version tags.
 - [ ] Retire the migration class and legacy updater fixtures only after old
   installations no longer need support; do not remove the ongoing npm bridge.
+
+## WinGet distribution
+
+- [ ] Fork `microsoft/winget-pkgs` under `magynhard`.
+- [ ] Create a classic GitHub PAT with `public_repo` scope and save it as the
+  repository secret `WINGET_TOKEN`.
+- [ ] Submit the initial `1.1.6` manifest PR (`magynhard.rvm-windows`) to
+  `microsoft/winget-pkgs`.
+- [ ] After the PR is merged, add the WinGet installation option
+  (`winget install magynhard.rvm-windows`) to `README.md`.
