@@ -326,9 +326,16 @@ only for testing or environments with explicitly managed certificate trust.
 ## License and third-party notices
 
 MIT, retaining the original author and license. Static binaries also contain
-the Crystal runtime and its dependencies. Before publishing, audit and include
-all required third-party licenses/notices for the exact toolchain; the project's
-MIT license alone is insufficient.
+the Crystal runtime and its dependencies, and Windows setups include the NSIS
+stub and LZMA compression module.
+
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) records the audited
+components, copyright notices, and applicable licenses (including GNU
+`libiconv` under LGPLv3, OpenSSL under Apache-2.0, PCRE2 under BSD-3-Clause,
+`bdwgc`, `zlib`, and NSIS under zlib/libpng and CPL 1.0 with the LZMA special
+exception). It is bundled into both the ZIP and NSIS setup releases. Re-audit
+and update `THIRD_PARTY_NOTICES.md` whenever the Crystal toolchain or statically
+linked libraries change.
 
 ## Community
 

@@ -8,6 +8,13 @@ describe "Windows installer branding" do
     installer.should_not contain(%q("DisplayName" "rvm-windows (Crystal)"))
   end
 
+  it "uninstalls THIRD_PARTY_NOTICES.md and omits obsolete pre-1.1.1 doc entries" do
+    installer = File.read(File.expand_path("../installer/rvm-windows.nsi", __DIR__))
+    installer.should contain(%q(Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"))
+    installer.should_not contain(%q(doc\PORTING.md))
+    installer.should_not contain(%q(doc\VALIDATION.md))
+  end
+
   it "checks and prepares the staged executable before deploying package files" do
     installer = File.read(File.expand_path("../installer/rvm-windows.nsi", __DIR__))
     version_check = installer.index(%q(--internal-version)).not_nil!
@@ -33,6 +40,13 @@ if package_root = ENV["RVM_PACKAGE_ROOT"]?
       license.starts_with?("\uFEFFMIT License").should be_true
       license.should contain("Copyright (c) 2024 Matthäus J. N. Beyrle")
       license.should_not contain("MatthÃ¤us")
+    end
+
+    it "ships third-party notices covering linked runtime libraries and NSIS" do
+      notices = File.read(File.join(package_root, "THIRD_PARTY_NOTICES.md"))
+      %w(OpenSSL PCRE2 libiconv bdwgc zlib NSIS).each do |component|
+        notices.should contain(component)
+      end
     end
 
     it "ships the README and installer artwork in src/assets/img without legacy PNG logos" do

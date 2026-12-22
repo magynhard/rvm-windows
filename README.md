@@ -387,3 +387,7 @@ This project is intended to be a safe, welcoming space for collaboration. Contri
 ## License
 
 [MIT](LICENSE), retaining the original project's author and license.
+
+For third-party libraries statically linked into the native executable and
+included in the Windows setup, see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
