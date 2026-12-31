@@ -4,6 +4,10 @@ class RvmCliList
   record Release, url : String, version : String
   ARCHIVES_URL = "https://rubyinstaller.org/downloads/archives/"
 
+  def self.archives_url : String
+    ENV["RVM_ARCHIVES_URL"]?.presence || ARCHIVES_URL
+  end
+
   def self.prefix(version : String) : String
     if version == RvmCliTools.get_current_version
       version == RvmCliTools.get_default_version ? "=*" : "=>"
@@ -43,7 +47,7 @@ class RvmCliList
   end
 
   def self.ruby_installer_releases_list(io : IO = STDOUT) : Array(Release)
-    html = RvmCliTools.fetch_text(ARCHIVES_URL)
+    html = RvmCliTools.fetch_text(archives_url)
     parse_releases(html, has_valid_msys2_path(io: io))
   rescue ex
     io.puts "#{RvmCliColor.red("Error retrieving releases from #{ARCHIVES_URL}", io)}\n\nAre you using a proxy? If yes, ensure you have configured a valid proxy with #{RvmCliColor.primary("rvm config", io)}. See more information by running #{RvmCliColor.primary("rvm help", io)}."

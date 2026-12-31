@@ -110,6 +110,23 @@ deliberately changed behavior requires it.
 
 Remove `RVM_LIVE_TESTS` to return to the default offline suite.
 
+### Demo screenshots
+
+Generate isolated, deterministic `1440×900` Windows Terminal demo screenshots
+directly from `bin/rvm.exe` output (requires Python 3 with Pillow):
+
+```powershell
+./scripts/generate-screenshots.ps1
+# Or rebuild bin/rvm.exe and mirror PNGs to a target directory:
+./scripts/generate-screenshots.ps1 -Rebuild -CopyTo ../magynhard.com/public/images/projects/rvm-windows
+```
+
+The generator creates a temporary `RVM_HOME`/`RVM_ROOT`, compiles
+`scripts/demo/ruby_demo_fixture.cr` as read-only Ruby version stand-ins, and
+serves `scripts/demo/archives.html` over localhost via `RVM_ARCHIVES_URL`. It
+never reads or modifies your real `%USERPROFILE%\.rvm.json`, sessions, or
+`C:\ProgramData\rvm`.
+
 ### Packaged executable smoke test
 
 After building a package:

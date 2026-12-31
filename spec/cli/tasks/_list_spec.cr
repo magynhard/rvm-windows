@@ -50,4 +50,21 @@ describe RvmCliList do
       releases.first.url.should_not contain("devkit")
     end
   end
+
+  it "uses RVM_ARCHIVES_URL override when set" do
+    previous = ENV["RVM_ARCHIVES_URL"]?
+    begin
+      ENV.delete("RVM_ARCHIVES_URL")
+      RvmCliList.archives_url.should eq(RvmCliList::ARCHIVES_URL)
+
+      ENV["RVM_ARCHIVES_URL"] = "http://127.0.0.1:45678/archives.html"
+      RvmCliList.archives_url.should eq("http://127.0.0.1:45678/archives.html")
+    ensure
+      if previous
+        ENV["RVM_ARCHIVES_URL"] = previous
+      else
+        ENV.delete("RVM_ARCHIVES_URL")
+      end
+    end
+  end
 end
